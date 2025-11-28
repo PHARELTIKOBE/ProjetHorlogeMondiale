@@ -4,13 +4,23 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.projethorloge.ui.theme.ProjetHorlogeTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +29,48 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjetHorlogeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                    Heure()
             }
         }
     }
 }
 
+
+
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Notre Projet $name sur l'horloge mondiale!",
-        modifier = modifier
-    )
+fun Time(){
+    //State pour stocker le texte de de l'heure
+    val heure = remember{ mutableStateOf("") }
+    //Mise à jour périodique coroutine
+    LaunchedEffect(Unit) {
+        while(true){
+            val formatter = java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.getDefault())
+            val timeString = formatter.format(java.util.Date())
+            heure.value = timeString
+
+            //Pause d'une seconde avant la prochaine  mise à jour
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+    //Affichage du texte à l'écran
+    Text(text = heure.value, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
+}
+@Composable
+fun Heure(){
+    Column(modifier = Modifier.padding(12.dp)
+        .fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(text = "Heure Locale Mondiale",fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
+        Time()
+    }
 }
 
-@Preview(showBackground = true)
+
+@Preview(widthDp = 300 , heightDp =600)
 @Composable
-fun GreetingPreview() {
-    ProjetHorlogeTheme {
-        Greeting("Android")
+fun HeurePreview(){
+    Surface {
+        Heure()
     }
 }
