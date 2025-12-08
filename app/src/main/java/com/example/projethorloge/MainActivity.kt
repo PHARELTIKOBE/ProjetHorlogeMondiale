@@ -53,7 +53,7 @@ fun Time(){
         }
     }
     //Affichage du texte à l'écran
-    Text(text = heure.value, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
+    Text(text = heure.value, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif)
 }
 @Composable
 fun Heure(){
