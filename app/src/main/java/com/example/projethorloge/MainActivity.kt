@@ -1,5 +1,6 @@
 package com.example.projethorloge
 
+import Globe3D
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -29,7 +30,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjetHorlogeTheme {
-                    Heure()
+                    //Heure()
+                   Globe3D()
             }
         }
     }

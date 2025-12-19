@@ -51,8 +51,9 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     //Pour intégrer le globe terrestre
-    implementation("com.gorisse.thomas.sceneform:sceneform: 1.24.0")
-    implementation("com.gorisse.thomas.sceneform:sceneform-utils:1.24.0")
+    implementation("io.github.sceneview:sceneview:2.2.1")
+    implementation(libs.core)
+    implementation(libs.common)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
