@@ -51,9 +51,13 @@ dependencies {
     implementation(libs.androidx.compose.material3)
 
     //Pour intégrer le globe terrestre
+    // *** GARDEZ UNIQUEMENT CELLE-CI POUR LA 3D ***
     implementation("io.github.sceneview:sceneview:2.2.1")
-    implementation(libs.core)
-    implementation(libs.common)
+
+
+//    implementation(libs.core)
+//    implementation(libs.common)
+//    implementation(libs.androidx.scenecore)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
